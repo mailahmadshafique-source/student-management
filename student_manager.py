@@ -1,21 +1,12 @@
-from  student import student
 from file_manager import FileManager
 
 class StudentManager:
-    def add_student(self, name, age,roll_no):
-
-        students =FileManager.load_data()
-        student=students(name, age,roll_no)
-        students.append(student.to_dict())
-        FileManager.save_data(students)
-
-    def view_student(self):
-        students = FileManager.load_data()
-        for s in students:
-            print(s)
-
+    def __init__(self,filename):
+        self.file_manager = FileManager(filename)
+    def add_student(self,name,roll_no):
+        record=f":{name},:{roll_no}"
+        self.file_manager.save_student(record)
+    def get_all_students(self):
+        return self.file_manager.load_students()
     def delete_student(self,roll_no):
-        students = FileManager.load_data()
-        students=[s for s in students if s["roll_no"] != roll_no]
-        FileManager.save_data(students)
-
+        self.file_manager.delete_student(roll_no)
